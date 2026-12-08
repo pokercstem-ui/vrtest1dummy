@@ -1,8 +1,7 @@
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
-  Dimensions,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -11,12 +10,10 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-const { width } = Dimensions.get('window');
-const CARD_WIDTH = width * 0.82;
 
 const PHOTOS = [
   {
@@ -38,9 +35,67 @@ const PHOTOS = [
 
 export default function DetailScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
   const [liked, setLiked] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [comment, setComment] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Match the 393px phone frame width on desktop web
+  const frameWidth = Platform.OS === 'web' ? Math.min(width, 393) : width;
+  const cardWidth = frameWidth * 0.82;
+  const snapInterval = cardWidth + 12;
+
+  const carouselRef = useRef(null);
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollStart = useRef(0);
+  const currentScrollX = useRef(0);
+
+  const handleScroll = (event) => {
+    const offsetX = event.nativeEvent.contentOffset.x;
+    currentScrollX.current = offsetX;
+    const index = Math.round(offsetX / snapInterval);
+    if (index >= 0 && index < PHOTOS.length) {
+      setActiveIndex(index);
+    }
+  };
+
+  const handleNextPhoto = () => {
+    const nextIndex = (activeIndex + 1) % PHOTOS.length;
+    carouselRef.current?.scrollTo({
+      x: nextIndex * snapInterval,
+      animated: true,
+    });
+    setActiveIndex(nextIndex);
+  };
+
+  // Enable mouse click-and-drag scrolling on desktop web
+  const webDragProps =
+    Platform.OS === 'web'
+      ? {
+          onMouseDown: (e) => {
+            isDragging.current = true;
+            startX.current = e.pageX;
+            scrollStart.current = currentScrollX.current;
+          },
+          onMouseMove: (e) => {
+            if (!isDragging.current) return;
+            e.preventDefault();
+            const walk = (e.pageX - startX.current) * 1.2;
+            carouselRef.current?.scrollTo({
+              x: scrollStart.current - walk,
+              animated: false,
+            });
+          },
+          onMouseUp: () => {
+            isDragging.current = false;
+          },
+          onMouseLeave: () => {
+            isDragging.current = false;
+          },
+        }
+      : {};
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
@@ -71,35 +126,50 @@ export default function DetailScreen() {
           showsVerticalScrollIndicator={false}
         >
           {/* Horizontal Image Carousel */}
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            snapToInterval={CARD_WIDTH + 12}
-            decelerationRate="fast"
-            contentContainerStyle={styles.carouselContainer}
-          >
-            {PHOTOS.map((photo) => (
-              <View key={photo.id} style={styles.imageCard}>
-                <Image source={{ uri: photo.uri }} style={styles.carouselImage} />
-                <View style={styles.counterBadge}>
-                  <Text style={styles.counterText}>{photo.label}</Text>
+          <View {...webDragProps} style={styles.carouselWrapper}>
+            <ScrollView
+              ref={carouselRef}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              snapToInterval={snapInterval}
+              decelerationRate="fast"
+              onScroll={handleScroll}
+              scrollEventThrottle={16}
+              contentContainerStyle={styles.carouselContainer}
+            >
+              {PHOTOS.map((photo) => (
+                <View
+                  key={photo.id}
+                  style={[styles.imageCard, { width: cardWidth }]}
+                >
+                  <Image
+                    source={{ uri: photo.uri }}
+                    style={styles.carouselImage}
+                    pointerEvents="none"
+                  />
+                  <View style={styles.counterBadge}>
+                    <Text style={styles.counterText}>{photo.label}</Text>
+                  </View>
                 </View>
-              </View>
-            ))}
-          </ScrollView>
+              ))}
+            </ScrollView>
+          </View>
 
           {/* Action Row */}
           <View style={styles.actionRow}>
             <Text style={styles.photoRollText}>PHOTO ROLL</Text>
 
-            <Pressable style={styles.vrButton}>
+            <Pressable
+              style={styles.vrButton}
+              onPress={() => router.push('/vr')}
+            >
               <Text style={styles.vrButtonText}>View in VR</Text>
             </Pressable>
 
-            <View style={styles.swipeHint}>
+            <Pressable style={styles.swipeHint} onPress={handleNextPhoto}>
               <Text style={styles.swipeText}>Swipe to browse</Text>
               <Feather name="chevron-right" size={14} color="#888" />
-            </View>
+            </Pressable>
           </View>
 
           {/* Description Card */}
@@ -213,13 +283,15 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 24,
   },
+  carouselWrapper: {
+    cursor: 'grab',
+  },
   carouselContainer: {
     paddingLeft: 20,
     paddingRight: 8,
     paddingTop: 6,
   },
   imageCard: {
-    width: CARD_WIDTH,
     height: 380,
     borderRadius: 18,
     marginRight: 12,
@@ -339,6 +411,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: '#222',
+    outlineStyle: 'none',
   },
   likeButton: {
     width: 44,
