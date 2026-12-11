@@ -19,7 +19,7 @@ const PHOTOS = [
   {
     id: '1',
     label: '01 / 03',
-    uri: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80',
+    uri: 'https://lh3.googleusercontent.com/grass-cs/AABkmLcmoJa38HUHksjDNVpYHaRkVyVKmEegxkNyX3v6EQibJXKvrMYfdGXIXVJ0Zllm_hpNcatxgBb2odWd-29czHd272R1lKXlU_4-ZIAiyxqRdXl3BTJncL54UJRorYwAj8IAnVoZvXTbISQ=w408-h305-k-no',
   },
   {
     id: '2',
@@ -110,12 +110,8 @@ export default function DetailScreen() {
           </Pressable>
 
           <View style={styles.headerTextContainer}>
-            <Text style={styles.headerTitle}>Dolores Park</Text>
-            <Text style={styles.headerSubtitle}>City park · San Francisco</Text>
-          </View>
-
-          <View style={styles.headerBadge}>
-            <Ionicons name="leaf-outline" size={20} color="#157A3F" />
+            <Text style={styles.headerTitle}>香港仔魚類批發市場街渡碼頭</Text>
+            <Text style={styles.headerSubtitle}>香港仔 · 香港</Text>
           </View>
         </View>
 
@@ -157,17 +153,17 @@ export default function DetailScreen() {
 
           {/* Action Row */}
           <View style={styles.actionRow}>
-            <Text style={styles.photoRollText}>PHOTO ROLL</Text>
+            <Text style={styles.photoRollText}>相片集</Text>
 
             <Pressable
               style={styles.vrButton}
               onPress={() => router.push('/vr')}
             >
-              <Text style={styles.vrButtonText}>View in VR</Text>
+              <Text style={styles.vrButtonText}>VR 實景瀏覽</Text>
             </Pressable>
 
             <Pressable style={styles.swipeHint} onPress={handleNextPhoto}>
-              <Text style={styles.swipeText}>Swipe to browse</Text>
+              <Text style={styles.swipeText}>滑動瀏覽</Text>
               <Feather name="chevron-right" size={14} color="#888" />
             </Pressable>
           </View>
@@ -175,13 +171,13 @@ export default function DetailScreen() {
           {/* Description Card */}
           <View style={styles.descriptionCard}>
             <View style={styles.descriptionHeader}>
-              <Text style={styles.authorText}>From Chan Chan Chan</Text>
+              <Text style={styles.authorText}>來自 Chan Chan Chan</Text>
               <Pressable
                 style={styles.readMoreButton}
                 onPress={() => setExpanded(!expanded)}
               >
                 <Text style={styles.readMoreText}>
-                  {expanded ? 'Show less' : 'Read more'}
+                  {expanded ? '收起' : '閱讀更多'}
                 </Text>
                 <Feather
                   name={expanded ? 'chevron-up' : 'chevron-down'}
@@ -195,10 +191,7 @@ export default function DetailScreen() {
               style={styles.descriptionBody}
               numberOfLines={expanded ? undefined : 3}
             >
-              This portrays the old days in the Aberdeen Harbour, with fresh
-              congee served right on the floating docks and boats. Locals and
-              visitors would gather along the hillside and waterfront to enjoy
-              the afternoon breeze and panoramic city views.
+              這裡重現了昔日香港仔避風塘的漁港風貌，當年艇家會在水上浮台與漁船旁即席烹調新鮮艇仔粥。街坊與遊人常沿著海傍與山坡休憩乘涼，一邊感受午後海風，一邊飽覽避風塘與對岸的開揚景致。
             </Text>
           </View>
         </ScrollView>
@@ -214,7 +207,7 @@ export default function DetailScreen() {
             />
             <TextInput
               style={styles.commentInput}
-              placeholder="Add a comment..."
+              placeholder="新增留言..."
               placeholderTextColor="#888"
               value={comment}
               onChangeText={setComment}
@@ -284,7 +277,7 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   carouselWrapper: {
-    cursor: 'grab',
+    ...(Platform.OS === 'web' ? { cursor: 'grab' } : {}),
   },
   carouselContainer: {
     paddingLeft: 20,
@@ -411,7 +404,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: '#222',
-    outlineStyle: 'none',
+    ...(Platform.OS === 'web' ? { outlineStyle: 'none' } : {}),
   },
   likeButton: {
     width: 44,

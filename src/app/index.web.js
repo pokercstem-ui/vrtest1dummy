@@ -1,53 +1,53 @@
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function WebHomeScreen() {
   const router = useRouter();
-  const [zoom, setZoom] = useState(1);
 
   return (
     <View style={styles.container}>
-      {/* Illustrative Map Background (Web Replacement for MapView) */}
-      <View style={[styles.mapCanvas, { transform: [{ scale: zoom }] }]}>
+      {/* Fixed Illustrative Map Background (Aberdeen Promenade, Hong Kong) */}
+      <View style={styles.mapCanvas}>
         {/* Horizontal & Vertical Street Grid */}
         <View style={[styles.roadHorizontal, { top: '22%' }]} />
         <View style={[styles.roadHorizontal, { top: '38%' }]} />
-        <View style={[styles.roadHorizontal, { top: '54%' }]} />
-        <View style={[styles.roadHorizontal, { top: '70%' }]} />
-        <View style={[styles.roadVertical, { left: '24%' }]} />
-        <View style={[styles.roadVertical, { left: '52%' }]} />
-        <View style={[styles.roadVertical, { left: '78%' }]} />
+        <View style={[styles.roadHorizontal, { top: '52%' }]} />
+        <View style={[styles.roadVertical, { left: '26%' }]} />
+        <View style={[styles.roadVertical, { left: '54%' }]} />
+        <View style={[styles.roadVertical, { left: '80%' }]} />
 
-        {/* Green Park Blocks */}
-        <View style={[styles.parkBlock, { top: '18%', left: '62%', width: 90, height: 70 }]} />
-        <View style={[styles.parkBlock, { top: '40%', left: '34%', width: 115, height: 135 }]} />
+        {/* Aberdeen Typhoon Shelter Water Area (Bottom Half) */}
+        <View style={styles.harborWater} />
+
+        {/* Green Park Blocks (Aberdeen Promenade & Nearby Park) */}
+        <View style={[styles.parkBlock, { top: '18%', left: '62%', width: 90, height: 65 }]} />
+        <View style={[styles.parkBlock, { top: '46%', left: '20%', width: 220, height: 34 }]} />
 
         {/* Neighborhood Labels */}
-        <Text style={[styles.areaLabel, { top: '20%', left: '8%' }]}>DUBOCE TRIANGLE</Text>
-        <Text style={[styles.areaLabel, { top: '36%', left: '60%' }]}>MISSION DISTRICT</Text>
-        <Text style={[styles.areaLabel, { top: '43%', left: '8%' }]}>THE CASTRO</Text>
-        <Text style={[styles.areaLabel, { top: '71%', left: '16%' }]}>NOE VALLEY</Text>
+        <Text style={[styles.areaLabel, { top: '19%', left: '8%' }]}>香港仔中心</Text>
+        <Text style={[styles.areaLabel, { top: '34%', left: '60%' }]}>黃竹坑</Text>
+        <Text style={[styles.areaLabel, { top: '42%', left: '8%' }]}>香港仔海傍道</Text>
+        <Text style={[styles.waterLabel, { top: '61%', left: '33%' }]}>香港仔避風塘</Text>
 
-        {/* Mission Playground Pin */}
-        <View style={[styles.pinWrapper, { top: '20%', left: '42%' }]}>
+        {/* Aberdeen Wholesale Fish Market Pin */}
+        <View style={[styles.pinWrapper, { top: '31%', left: '10%' }]}>
           <View style={styles.pinLabel}>
-            <Text style={styles.pinLabelText}>Mission Playg.</Text>
+            <Text style={styles.pinLabelText}>香港仔魚類批發市場</Text>
           </View>
           <View style={styles.pinCircle}>
-            <Ionicons name="leaf" size={14} color="white" />
+            <Ionicons name="boat" size={14} color="white" />
           </View>
         </View>
 
-        {/* Dolores Park Pin */}
-        <View style={[styles.pinWrapper, { top: '42%', left: '36%' }]}>
+        {/* Aberdeen Promenade Pin */}
+        <View style={[styles.pinWrapper, { top: '46%', left: '36%' }]}>
           <View style={styles.pinCircle}>
             <Ionicons name="leaf" size={14} color="white" />
           </View>
           <View style={[styles.pinLabel, { marginLeft: 6, marginRight: 0 }]}>
-            <Text style={styles.pinLabelText}>Dolores Park</Text>
+            <Text style={styles.pinLabelText}>香港仔海濱公園</Text>
           </View>
         </View>
 
@@ -59,7 +59,7 @@ export default function WebHomeScreen() {
 
       {/* Map Watermark Pill */}
       <View style={styles.mapTag}>
-        <Text style={styles.mapTagText}>Illustrative map · San Francisco</Text>
+        <Text style={styles.mapTagText}>示意地圖 · 香港</Text>
       </View>
 
       {/* Floating UI Elements */}
@@ -69,7 +69,7 @@ export default function WebHomeScreen() {
           <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search here"
+            placeholder="在此搜尋"
             placeholderTextColor="#666"
           />
         </View>
@@ -77,24 +77,15 @@ export default function WebHomeScreen() {
         {/* Map Control Buttons (Right Side) */}
         <View style={styles.mapControls}>
           <View style={styles.zoomControls}>
-            <Pressable
-              style={styles.controlButton}
-              onPress={() => setZoom((z) => Math.min(z + 0.1, 1.3))}
-            >
+            <Pressable style={styles.controlButton}>
               <Feather name="plus" size={20} color="#333" />
             </Pressable>
             <View style={styles.divider} />
-            <Pressable
-              style={styles.controlButton}
-              onPress={() => setZoom((z) => Math.max(z - 0.1, 0.85))}
-            >
+            <Pressable style={styles.controlButton}>
               <Feather name="minus" size={20} color="#333" />
             </Pressable>
           </View>
-          <Pressable
-            style={[styles.controlButton, { marginTop: 10 }]}
-            onPress={() => setZoom(1)}
-          >
+          <Pressable style={[styles.controlButton, { marginTop: 10 }]}>
             <Feather name="crosshair" size={20} color="#1E60D9" />
           </Pressable>
         </View>
@@ -107,8 +98,8 @@ export default function WebHomeScreen() {
             <Ionicons name="leaf-outline" size={18} color="#157A3F" />
           </View>
           <View>
-            <Text style={styles.title}>Dolores Park</Text>
-            <Text style={styles.subtitle}>City park · San Francisco</Text>
+            <Text style={styles.title}>香港仔海濱公園</Text>
+            <Text style={styles.subtitle}>海濱公園 · 香港</Text>
           </View>
         </View>
 
@@ -118,12 +109,12 @@ export default function WebHomeScreen() {
             onPress={() => router.push('/detail')}
           >
             <Ionicons name="navigate" size={16} color="white" style={{ marginRight: 6 }} />
-            <Text style={styles.viewButtonText}>View</Text>
+            <Text style={styles.viewButtonText}>查看</Text>
           </Pressable>
 
           <Pressable style={styles.saveButton}>
             <Ionicons name="bookmark-outline" size={16} color="#1E60D9" style={{ marginRight: 6 }} />
-            <Text style={styles.saveButtonText}>Save</Text>
+            <Text style={styles.saveButtonText}>儲存</Text>
           </Pressable>
         </View>
       </View>
@@ -151,9 +142,17 @@ const styles = StyleSheet.create({
   roadVertical: {
     position: 'absolute',
     top: 0,
-    bottom: 0,
+    bottom: '45%',
     width: 12,
     backgroundColor: '#FFFFFF',
+  },
+  harborWater: {
+    position: 'absolute',
+    top: '55%',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#CFE4F7',
   },
   parkBlock: {
     position: 'absolute',
@@ -162,10 +161,17 @@ const styles = StyleSheet.create({
   },
   areaLabel: {
     position: 'absolute',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     color: '#8E8E88',
-    letterSpacing: 0.5,
+    letterSpacing: 1,
+  },
+  waterLabel: {
+    position: 'absolute',
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#6A94BD',
+    letterSpacing: 1,
   },
   pinWrapper: {
     position: 'absolute',
@@ -200,8 +206,8 @@ const styles = StyleSheet.create({
   },
   userLocationOuter: {
     position: 'absolute',
-    top: '60%',
-    left: '66%',
+    top: '48%',
+    left: '26%',
     width: 24,
     height: 24,
     borderRadius: 12,
